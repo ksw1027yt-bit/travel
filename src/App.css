@@ -2,15 +2,31 @@
   box-sizing: border-box;
 }
 
+/* ---------- 색 변수 (라이트 기본, data-theme="dark" 에서 바뀜) ---------- */
 :root {
-  --primary: #2563eb;
-  --primary-dark: #1d4ed8;
-  --danger: #dc2626;
-  --bg: #f1f5f9;
+  --brand: #5b1a86;
+  --brand-dark: #4a1470;
+  --brand-soft: #efe6f7;
+  --accent: #facc15;
+  --bg: #f6f6f8;
   --card: #ffffff;
-  --text: #1e293b;
-  --muted: #64748b;
-  --border: #e2e8f0;
+  --text: #1f1b24;
+  --muted: #6b6573;
+  --border: #e5e1ea;
+  --danger: #dc2626;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+:root[data-theme='dark'] {
+  --brand: #7c3aad;
+  --brand-dark: #6d2f9c;
+  --brand-soft: #2d2236;
+  --bg: #15121a;
+  --card: #1f1a26;
+  --text: #f3eefa;
+  --muted: #a79fb3;
+  --border: #33293f;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 }
 
 body {
@@ -20,139 +36,243 @@ body {
   color: var(--text);
 }
 
+button,
+input,
+select {
+  font-family: inherit;
+}
+
 .app {
-  max-width: 1200px;
-  margin: 0 auto;
+  min-height: 100vh;
+}
+
+/* ---------- 상단 바 ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--brand);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 24px;
+}
+
+.logo {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.topnav {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.topnav-item {
+  background: none;
+  border: none;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.92rem;
+}
+
+.topnav-item.active {
+  background: #fff;
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.menu-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+/* ---------- 사이드 메뉴 (드로어) ---------- */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  z-index: 40;
+}
+
+.drawer-backdrop.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 300px;
+  max-width: 85vw;
+  background: var(--card);
+  color: var(--text);
   padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  transform: translateX(-105%);
+  transition: transform 0.25s ease;
+  z-index: 50;
+  box-shadow: var(--shadow);
 }
 
-.app-header {
-  padding: 8px 0 16px;
+.drawer.open {
+  transform: translateX(0);
 }
 
-.app-header h1 {
-  margin: 0 0 4px;
-  font-size: 1.6rem;
+.drawer-head {
+  background: var(--brand);
+  color: #fff;
+  margin: -16px -16px 0;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.app-header p {
+.icon-btn {
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.drawer-menu {
+  list-style: none;
+  padding: 0;
   margin: 0;
+}
+
+.drawer-menu button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  color: inherit;
+  padding: 12px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.98rem;
+  text-align: left;
+}
+
+.drawer-menu button:hover {
+  background: var(--brand-soft);
+}
+
+.chevron {
+  margin-left: auto;
   color: var(--muted);
 }
 
-/* 데스크톱: 왼쪽 관광지, 오른쪽 일정 / 모바일: 세로로 쌓임 */
-.layout {
-  display: grid;
-  grid-template-columns: 1fr 380px;
-  gap: 20px;
-  align-items: start;
+.drawer-title {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
 }
 
-.filters {
+.drawer-regions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 16px;
 }
 
-.chip {
+.region-pill {
+  background: var(--brand-soft);
+  color: var(--brand);
   border: 1px solid var(--border);
-  background: var(--card);
   border-radius: 999px;
-  padding: 6px 14px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.drawer-foot {
+  margin-top: auto;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* ---------- 공통 페이지 ---------- */
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 20px 48px;
+}
+
+.page-title {
+  margin: 0 0 4px;
+  font-size: 1.4rem;
+}
+
+.page-sub {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.empty {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.count {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 12px 0;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--brand);
   cursor: pointer;
   font-size: 0.9rem;
 }
 
-.chip.active {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: #fff;
-}
-
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 16px;
-}
-
-.card {
-  background: var(--card);
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-  display: flex;
-  flex-direction: column;
-}
-
-.card-image {
-  height: 120px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 3rem;
-}
-
-.card-body {
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  flex: 1;
-}
-
-.card-body h3 {
-  margin: 0;
-  font-size: 1.05rem;
-}
-
-.badge {
-  align-self: flex-start;
-  font-size: 0.75rem;
-  background: #e0e7ff;
-  color: #3730a3;
-  padding: 2px 8px;
-  border-radius: 6px;
-}
-
-.region,
-.desc {
-  margin: 0;
-  font-size: 0.88rem;
-  color: var(--muted);
-}
-
-.card-footer {
-  margin-top: auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding-top: 8px;
-}
-
-.price {
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-
 .btn {
   border: none;
-  border-radius: 8px;
-  padding: 8px 12px;
+  border-radius: 10px;
+  padding: 10px 14px;
   cursor: pointer;
-  font-size: 0.88rem;
-  background: #e2e8f0;
+  font-size: 0.92rem;
+  background: var(--brand-soft);
   color: var(--text);
 }
 
 .btn.primary {
-  background: var(--primary);
+  background: var(--brand);
   color: #fff;
 }
 
 .btn.primary:hover {
-  background: var(--primary-dark);
+  background: var(--brand-dark);
 }
 
 .btn.danger {
@@ -160,20 +280,424 @@ body {
   color: var(--danger);
 }
 
-.btn.icon {
-  padding: 4px 8px;
-  background: transparent;
+.btn.wide {
+  width: 100%;
+}
+
+:root[data-theme='dark'] .btn.danger {
+  background: #3b1d24;
+}
+
+/* ---------- 홈 히어로 ---------- */
+.hero {
+  background: var(--brand);
+  color: #fff;
+  padding: 28px 24px 56px;
+}
+
+.hero > * {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero h2 {
+  margin: 0 0 16px;
+  font-size: 1.6rem;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-selects {
+  display: flex;
+  gap: 12px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 14px;
+}
+
+.pill-select {
+  flex: 1;
+  background: var(--brand-dark);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 16px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  appearance: auto;
+}
+
+.hero-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+  padding: 8px 4px;
+}
+
+.hero-search input {
+  flex: 1;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1rem;
+  outline: none;
+}
+
+.hero-search input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* 홈: 새 여행 카드 (히어로에 살짝 겹치게) */
+.new-trip-card {
+  position: relative;
+  z-index: 1;
+  width: calc(100% - 48px);
+  max-width: 1152px;
+  margin: -32px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  cursor: pointer;
+  text-align: left;
+  box-shadow: var(--shadow);
+}
+
+.new-trip-card > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.new-trip-card small {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.new-trip-card strong {
+  color: var(--brand);
+  font-size: 1.1rem;
+}
+
+.plus-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #1f1b24;
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+/* ---------- 홈: 지역 아이콘 ---------- */
+.region-icons {
+  max-width: 1152px;
+  margin: 24px auto 8px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+  gap: 8px;
+}
+
+.region-icon {
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 4px;
+  font-size: 0.85rem;
+}
+
+.region-icon > span {
+  font-size: 1.6rem;
+}
+
+/* ---------- 홈: 추천 관광지 가로 스크롤 ---------- */
+.section-head {
+  max-width: 1152px;
+  margin: 20px auto 10px;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section-head h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.reco-row {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px 32px;
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.reco-card {
+  position: relative;
+  flex: 0 0 280px;
+  height: 200px;
+  border: none;
+  border-radius: 14px;
+  color: #fff;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  scroll-snap-align: start;
+  padding: 0;
+  background-size: cover;
+}
+
+.reco-region {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(40, 14, 60, 0.75);
+  padding: 2px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.reco-emoji {
+  position: absolute;
+  top: 36px;
+  right: 16px;
+  font-size: 3rem;
+  opacity: 0.85;
+}
+
+.reco-text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 36px 14px 12px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.reco-text strong {
+  font-size: 1.05rem;
+}
+
+.reco-text small {
+  font-size: 0.8rem;
+  opacity: 0.9;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.reco-text em {
+  font-style: normal;
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ---------- 검색 화면 ---------- */
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+.search-box input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: none;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.chip {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+
+.chip.active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ---------- 관광지 카드 ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow);
+}
+
+.card-image {
+  position: relative;
+  height: 160px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+
+.card-region {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(40, 14, 60, 0.8);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.fav-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: #fff;
+  color: var(--brand);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.fav-btn.on {
+  color: #e11d48;
+}
+
+.card-emoji {
+  font-size: 4rem;
+  opacity: 0.9;
+}
+
+.card-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.card-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-title-row h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.tag {
+  background: #eeeef2;
+  color: var(--muted);
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+:root[data-theme='dark'] .tag {
+  background: #2e2838;
+}
+
+.desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.hashtags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--brand);
+}
+
+.hashtags span {
+  background: var(--brand-soft);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.meta {
+  display: flex;
+  gap: 14px;
+  font-size: 0.82rem;
   color: var(--muted);
 }
 
-/* 일정 패널 */
+.card-body .btn {
+  margin-top: auto;
+}
+
+/* ---------- 내 여행 (일정 패널) ---------- */
 .planner {
   background: var(--card);
+  border: 1px solid var(--border);
   border-radius: 14px;
   padding: 16px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-  position: sticky;
-  top: 16px;
+  max-width: 560px;
 }
 
 .planner-header {
@@ -185,13 +709,7 @@ body {
 
 .planner-header h2 {
   margin: 0;
-  font-size: 1.2rem;
-}
-
-.empty {
-  color: var(--muted);
-  font-size: 0.9rem;
-  line-height: 1.5;
+  font-size: 1.15rem;
 }
 
 .day-tabs {
@@ -204,15 +722,16 @@ body {
 .day-tab {
   border: 1px solid var(--border);
   background: var(--card);
+  color: var(--text);
   border-radius: 8px;
   padding: 6px 10px;
   cursor: pointer;
 }
 
 .day-tab.active {
-  background: var(--text);
+  background: var(--brand);
   color: #fff;
-  border-color: var(--text);
+  border-color: var(--brand);
 }
 
 .day-toolbar {
@@ -223,9 +742,11 @@ body {
 
 .day-toolbar input[type='date'] {
   flex: 1;
-  padding: 6px 8px;
+  padding: 8px;
   border: 1px solid var(--border);
   border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
 }
 
 .item-list {
@@ -246,6 +767,10 @@ body {
   border-radius: 10px;
 }
 
+.item-emoji {
+  font-size: 1.3rem;
+}
+
 .item-name {
   flex: 1;
   font-weight: 600;
@@ -264,6 +789,14 @@ body {
   padding: 4px 6px;
   border: 1px solid var(--border);
   border-radius: 6px;
+  background: var(--card);
+  color: var(--text);
+}
+
+.btn.icon {
+  padding: 4px 8px;
+  background: transparent;
+  color: var(--muted);
 }
 
 .subtotal,
@@ -279,24 +812,94 @@ body {
   font-size: 1.05rem;
 }
 
-/* 모바일: 한 줄 카드, 일정 패널은 관광지 목록 아래로 */
+/* ---------- 설정 ---------- */
+.settings-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.settings-box h4 {
+  margin: 0;
+}
+
+.theme-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.theme-btn {
+  flex: 1;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.theme-btn.active {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-weight: 700;
+}
+
+/* ---------- 반응형 ---------- */
+/* 데스크톱 상단 메뉴는 작은 화면에서 숨기고 햄버거를 씁니다 */
 @media (max-width: 800px) {
-  .layout {
-    grid-template-columns: 1fr;
+  .topnav {
+    display: none;
   }
 
-  .planner {
-    position: static;
+  .topbar {
+    padding: 12px 16px;
+  }
+
+  .hero {
+    padding: 22px 16px 48px;
+  }
+
+  .hero-selects {
+    gap: 8px;
+  }
+
+  .new-trip-card,
+  .region-icons,
+  .section-head,
+  .reco-row {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .new-trip-card {
+    width: calc(100% - 32px);
   }
 
   .card-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
+    gap: 12px;
   }
 
   .card-image {
-    height: 90px;
-    font-size: 2.2rem;
+    height: 120px;
+  }
+
+  .card-emoji {
+    font-size: 3rem;
+  }
+}
+
+@media (min-width: 801px) {
+  .menu-btn {
+    display: none;
   }
 }
 
@@ -305,7 +908,11 @@ body {
     grid-template-columns: 1fr;
   }
 
-  .app {
-    padding: 12px;
+  .region-icons {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .hero h2 {
+    font-size: 1.35rem;
   }
 }

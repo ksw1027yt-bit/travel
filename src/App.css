@@ -75,6 +75,7 @@ select {
   display: flex;
   gap: 6px;
   margin-left: auto;
+  margin-right: 8px;
 }
 
 .topnav-item {
@@ -93,13 +94,25 @@ select {
   font-weight: 700;
 }
 
+/* 햄버거 버튼: 헤더 맨 오른쪽에 고정 */
 .menu-btn {
-  background: none;
+  margin-left: auto;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.12);
   border: none;
+  border-radius: 10px;
   color: #fff;
-  font-size: 1.5rem;
+  font-size: 1.4rem;
+  line-height: 1;
   cursor: pointer;
-  padding: 0 4px;
+}
+
+.menu-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
 }
 
 /* ---------- 사이드 메뉴 (드로어) ---------- */
@@ -452,6 +465,49 @@ select {
   gap: 16px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  cursor: grab;
+  scrollbar-width: none;
+}
+
+.reco-row::-webkit-scrollbar {
+  display: none;
+}
+
+.reco-wrap {
+  position: relative;
+}
+
+/* 드래그 중에는 스냅을 끄고 선택이 되지 않게 합니다 */
+.reco-row.dragging {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+}
+
+/* 화살표 버튼 (PC 에서만 보임) */
+.reco-arrow {
+  position: absolute;
+  top: 100px;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--brand);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+
+.reco-arrow.left {
+  left: 4px;
+}
+
+.reco-arrow.right {
+  right: 4px;
 }
 
 .reco-card {
@@ -895,13 +951,12 @@ select {
   .card-emoji {
     font-size: 3rem;
   }
-}
 
-@media (min-width: 801px) {
-  .menu-btn {
+  .reco-arrow {
     display: none;
   }
 }
+
 
 @media (max-width: 480px) {
   .card-grid {

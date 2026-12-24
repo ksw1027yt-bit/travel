@@ -1,4 +1,5 @@
 import { regions, regionIcons } from '../data/places.js'
+import LogoMark from './LogoMark.jsx'
 
 const MENU = [
   { key: 'home', label: '홈', icon: '🏠' },
@@ -20,7 +21,9 @@ export default function Drawer({ open, theme, onClose, onNavigate, onRegion, onN
       <div className={`drawer-backdrop ${open ? 'show' : ''}`} onClick={onClose} />
       <aside className={`drawer ${open ? 'open' : ''}`} aria-hidden={!open}>
         <div className="drawer-head">
-          <span className="logo">🛫 여행 플래너</span>
+          <span className="logo">
+            <LogoMark /> 여행 플래너
+          </span>
           <button className="icon-btn" onClick={onClose} aria-label="메뉴 닫기">
             ✕
           </button>

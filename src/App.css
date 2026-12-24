@@ -71,6 +71,17 @@ select {
   white-space: nowrap;
 }
 
+/* 로고 아이콘(나침반)을 글자와 세로 가운데로 맞춤 */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.logo-mark {
+  flex-shrink: 0;
+}
+
 .topnav {
   display: flex;
   gap: 6px;

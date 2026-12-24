@@ -1,3 +1,5 @@
+import LogoMark from './LogoMark.jsx'
+
 // 상단 바: 로고, 메뉴 버튼(데스크톱 탭), 햄버거 버튼(사이드 메뉴 열기)
 const NAV_ITEMS = [
   { key: 'home', label: '홈', icon: '🏠' },
@@ -10,7 +12,7 @@ export default function Header({ page, onNavigate, onOpenDrawer }) {
   return (
     <header className="topbar">
       <button className="logo" onClick={() => onNavigate('home')}>
-        <span aria-hidden="true">🛫</span> 여행 플래너
+        <LogoMark /> 여행 플래너
       </button>
 
       <nav className="topnav" aria-label="주 메뉴">
